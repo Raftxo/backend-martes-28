@@ -1,0 +1,20 @@
+[
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "titulo": "Don Quijote de la Mancha",
+    "autor": "Miguel de Cervantes",
+    "anio": 1605
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440001",
+    "titulo": "Cien años de soledad",
+    "autor": "Autor test",
+    "anio": 2000
+  },
+  {
+    "id": "d3c7006f-b13e-40e9-917d-3320808ce700",
+    "titulo": "Sin noticias de Gurb",
+    "autor": "Eduardo Mendoza",
+    "anio": 1991
+  }
+]
