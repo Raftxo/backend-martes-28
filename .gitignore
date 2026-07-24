@@ -1,0 +1,8 @@
+.vscode/
+**/node_modules
+**/.env
+node_modules/
+.mirror-vs/
+.qwen/
+turns.log
+proyecto-doble-ruta/data.json
