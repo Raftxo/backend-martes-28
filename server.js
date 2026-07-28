@@ -2,7 +2,6 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs/promises');
 const path = require('path');
-const crypto = require('crypto');
 
 const app = express();
 const PORT = 3000;
@@ -52,6 +51,12 @@ function tituloDuplicado(libros, titulo, idExcluir = null) {
   );
 }
 
+function generarIdSecuencial(libros) {
+  if (libros.length === 0) return 1;
+  const maxId = Math.max(...libros.map((l) => l.id));
+  return maxId + 1;
+}
+
 app.get('/api/libros', async (req, res) => {
   try {
     const libros = await leerLibros();
@@ -75,7 +80,7 @@ app.post('/api/libros', async (req, res) => {
     }
 
     const nuevoLibro = {
-      id: crypto.randomUUID(),
+      id: generarIdSecuencial(libros),
       titulo: req.body.titulo.trim(),
       autor: req.body.autor.trim(),
       anio: Number(req.body.anio),
@@ -99,17 +104,17 @@ app.put('/api/libros/:id', async (req, res) => {
     }
 
     const libros = await leerLibros();
-    if (tituloDuplicado(libros, req.body.titulo, id)) {
+    if (tituloDuplicado(libros, req.body.titulo, Number(id))) {
       return res.status(400).json({ error: 'Ya existe otro libro con ese título' });
     }
 
-    const index = libros.findIndex((l) => l.id === id);
+    const index = libros.findIndex((l) => l.id === Number(id));
     if (index === -1) {
       return res.status(404).json({ error: 'Libro no encontrado' });
     }
 
     libros[index] = {
-      id,
+      id: Number(id),
       titulo: req.body.titulo.trim(),
       autor: req.body.autor.trim(),
       anio: Number(req.body.anio),
@@ -127,7 +132,7 @@ app.delete('/api/libros/:id', async (req, res) => {
   try {
     const { id } = req.params;
     const libros = await leerLibros();
-    const index = libros.findIndex((l) => l.id === id);
+    const index = libros.findIndex((l) => l.id === Number(id));
     if (index === -1) {
       return res.status(404).json({ error: 'Libro no encontrado' });
     }
